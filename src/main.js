@@ -2,8 +2,10 @@ import './style.css';
 import { challenges, difficulties } from './data.js';
 import { createGame, WIN_TARGET } from './game.js';
 import { createArithmeticGenerator } from './arithmetic.js';
+import { createComparisonGenerator } from './comparison.js';
 import { generateCountingQuestion } from './counting.js';
 import { renderArithmetic } from './medusa-view.js';
+import { renderComparison } from './minotauro-view.js';
 import { renderFlock } from './polifemo-view.js';
 import { mountQuestionExercise } from './question.js';
 import { resolveRoute } from './router.js';
@@ -38,6 +40,8 @@ function startChallenge(character, difficulty) {
     mountQuestionExercise(exercise, game, gameId, () => generateCountingQuestion(difficulty), renderFlock);
   } else if (character === 'medusa') {
     mountQuestionExercise(exercise, game, gameId, createArithmeticGenerator(difficulty), renderArithmetic);
+  } else {
+    mountQuestionExercise(exercise, game, gameId, createComparisonGenerator(difficulty), renderComparison);
   }
 }
 

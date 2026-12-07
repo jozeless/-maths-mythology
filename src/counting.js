@@ -1,4 +1,4 @@
-import { numberOptions } from './number-options.js';
+import { numberOptions } from './options.js';
 
 const levels = {
   facil: { groupSize: 1, maxGroups: 10 },
