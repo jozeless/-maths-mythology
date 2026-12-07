@@ -1,21 +1,22 @@
-import { generateCountingQuestion } from './counting.js';
-import { renderFlock } from './polifemo-view.js';
+export const questionControls = `
+  <div class="question-options" role="group" aria-labelledby="question-prompt"></div>
+  <p class="question-feedback" role="status" aria-atomic="true"></p>
+  <button type="button" class="control question-next" hidden>Siguiente</button>`;
 
-export function mountCountingExercise(exercise, game, { gameId, difficulty }) {
-  const flock = exercise.querySelector('.flock');
-  const prompt = exercise.querySelector('.count-prompt');
-  const options = exercise.querySelector('.count-options');
-  const feedback = exercise.querySelector('.count-feedback');
-  const next = exercise.querySelector('.count-next');
+export function mountQuestionExercise(exercise, game, gameId, generateQuestion, renderQuestion) {
+  const prompt = exercise.querySelector('.question-prompt');
+  const options = exercise.querySelector('.question-options');
+  const feedback = exercise.querySelector('.question-feedback');
+  const next = exercise.querySelector('.question-next');
   let questionNumber = 0;
   let question;
   let answered;
 
   function showQuestion() {
-    question = generateCountingQuestion(difficulty);
+    question = generateQuestion();
     questionNumber++;
     answered = false;
-    renderFlock(flock, question);
+    renderQuestion(exercise, question);
     options.innerHTML = question.options.map((value) =>
       `<button type="button" class="control" value="${value}">${value}</button>`).join('');
     feedback.textContent = '';

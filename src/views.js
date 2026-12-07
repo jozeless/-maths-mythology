@@ -1,5 +1,6 @@
 import { challenges, difficulties } from './data.js';
 import { medalTotals } from './medals.js';
+import { arithmeticExercise } from './medusa-view.js';
 import { countingExercise } from './polifemo-view.js';
 
 const backLink = '<a class="back control" href="#/">Volver al menú</a>';
@@ -53,18 +54,9 @@ export function medalsView(earned) {
     </section>`;
 }
 
-const answerSlots = `
-  <div class="answer-slots" role="group" aria-label="Espacio para tres respuestas">
-    <span aria-hidden="true"></span>
-    <span aria-hidden="true"></span>
-    <span aria-hidden="true"></span>
-  </div>`;
-
 const exercises = {
   polifemo: countingExercise,
-  medusa: `
-    <div class="exercise-slot" role="img" aria-label="Espacio para el enunciado matemático">?</div>
-    ${answerSlots}`,
+  medusa: arithmeticExercise,
   minotauro: `
     <div class="comparison">
       <div class="number-slot" role="img" aria-label="Espacio para el primer número">?</div>

@@ -1,7 +1,11 @@
 import './style.css';
 import { challenges, difficulties } from './data.js';
 import { createGame, WIN_TARGET } from './game.js';
-import { mountCountingExercise } from './polifemo.js';
+import { createArithmeticGenerator } from './arithmetic.js';
+import { generateCountingQuestion } from './counting.js';
+import { renderArithmetic } from './medusa-view.js';
+import { renderFlock } from './polifemo-view.js';
+import { mountQuestionExercise } from './question.js';
 import { resolveRoute } from './router.js';
 import { challengeView, medalsView, menuView } from './views.js';
 
@@ -28,9 +32,12 @@ function showProgress(progress) {
 export const game = createGame({ onProgress: showProgress });
 
 function startChallenge(character, difficulty) {
-  const progress = game.startGame(character, difficulty);
+  const { gameId } = game.startGame(character, difficulty);
+  const exercise = app.querySelector('.exercise');
   if (character === 'polifemo') {
-    mountCountingExercise(app.querySelector('.exercise'), game, progress);
+    mountQuestionExercise(exercise, game, gameId, () => generateCountingQuestion(difficulty), renderFlock);
+  } else if (character === 'medusa') {
+    mountQuestionExercise(exercise, game, gameId, createArithmeticGenerator(difficulty), renderArithmetic);
   }
 }
 
@@ -58,7 +65,7 @@ app.addEventListener('click', ({ target }) => {
   if (target.matches('[data-new-game]')) {
     const { character, difficulty } = game.getProgress();
     startChallenge(character, difficulty);
-    (app.querySelector('.count-prompt') ?? app.querySelector('[data-progress]')).focus();
+    (app.querySelector('.question-prompt') ?? app.querySelector('[data-progress]')).focus();
   }
 });
 
