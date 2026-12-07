@@ -1,6 +1,7 @@
 import { challenges, difficulties } from './data.js';
 import { medalTotals } from './medals.js';
 import { arithmeticExercise } from './medusa-view.js';
+import { comparisonExercise } from './minotauro-view.js';
 import { countingExercise } from './polifemo-view.js';
 
 const backLink = '<a class="back control" href="#/">Volver al menú</a>';
@@ -57,19 +58,7 @@ export function medalsView(earned) {
 const exercises = {
   polifemo: countingExercise,
   medusa: arithmeticExercise,
-  minotauro: `
-    <div class="comparison">
-      <div class="number-slot" role="img" aria-label="Espacio para el primer número">?</div>
-      <fieldset class="choices operators">
-        <legend class="sr-only">Signo de comparación</legend>
-        ${[['>', 'Mayor que'], ['<', 'Menor que'], ['=', 'Igual a']].map(([symbol, name]) => `
-          <label>
-            <input class="sr-only" type="radio" name="operator" aria-label="${name}">
-            <span class="control" aria-hidden="true">${symbol === '<' ? '&lt;' : symbol}</span>
-          </label>`).join('')}
-      </fieldset>
-      <div class="number-slot" role="img" aria-label="Espacio para el segundo número">?</div>
-    </div>`,
+  minotauro: comparisonExercise,
 };
 
 export function challengeView({ id, name, title }) {

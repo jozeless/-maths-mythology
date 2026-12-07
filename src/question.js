@@ -17,8 +17,16 @@ export function mountQuestionExercise(exercise, game, gameId, generateQuestion, 
     questionNumber++;
     answered = false;
     renderQuestion(exercise, question);
-    options.innerHTML = question.options.map((value) =>
-      `<button type="button" class="control" value="${value}">${value}</button>`).join('');
+    options.replaceChildren(...question.options.map((value) => {
+      const button = options.ownerDocument.createElement('button');
+      button.type = 'button';
+      button.className = 'control';
+      button.value = value;
+      button.textContent = value;
+      const label = question.optionLabels?.[value];
+      if (label) button.setAttribute('aria-label', label);
+      return button;
+    }));
     feedback.textContent = '';
     next.hidden = true;
   }
@@ -28,11 +36,13 @@ export function mountQuestionExercise(exercise, game, gameId, generateQuestion, 
     if (!target.matches('button') || answered || progress?.gameId !== gameId || progress.won) return;
 
     answered = true;
-    const correct = Number(target.value) === question.answer;
+    const correct = target.value === String(question.answer);
     for (const button of options.children) button.disabled = true;
 
     const { won } = game.recordAnswer({ gameId, questionId: String(questionNumber), correct });
-    feedback.textContent = correct ? '¡Muy bien!' : `¡Buen intento! La respuesta correcta es ${question.answer}.`;
+    const message = correct ? '¡Muy bien!' : '¡Buen intento!';
+    const explanation = question.explanation ?? (correct ? '' : `La respuesta correcta es ${question.answer}.`);
+    feedback.textContent = explanation ? `${message} ${explanation}` : message;
     next.hidden = won;
 
     if (won) {

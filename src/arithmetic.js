@@ -1,4 +1,4 @@
-import { numberOptions } from './number-options.js';
+import { numberOptions } from './options.js';
 
 const ranges = {
   facil: [1, 9],

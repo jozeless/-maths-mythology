@@ -5,14 +5,13 @@ test('opens each challenge from the menu and displays its content', async ({ pag
   const menuHeading = page.getByRole('heading', { name: 'Maths Mythology' });
   await expect(menuHeading).toBeVisible();
 
-  for (const [name, title, slot] of [
-    ['Polifemo', 'Aprender los números', null],
-    ['Medusa', 'Sumas y restas', null],
-    ['Minotauro', 'Mayor, menor o igual', 'Espacio para el primer número'],
+  for (const [name, title] of [
+    ['Polifemo', 'Aprender los números'],
+    ['Medusa', 'Sumas y restas'],
+    ['Minotauro', 'Mayor, menor o igual'],
   ]) {
     await page.getByRole('link', { name }).click();
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
-    if (slot) await expect(page.getByRole('img', { name: slot })).toBeVisible();
     await expect(page.getByRole('img', { name: `Espacio para la imagen de ${name}` })).toBeVisible();
 
     const difficulty = page.getByRole('group', { name: 'Dificultad' });
@@ -22,8 +21,8 @@ test('opens each challenge from the menu and displays its content', async ({ pag
     await expect(difficulty.getByRole('radio', { name: 'Difícil' })).toBeChecked();
 
     if (name === 'Minotauro') {
-      await expect(page.getByRole('img', { name: 'Espacio para el segundo número' })).toBeVisible();
-      await expect(page.getByRole('group', { name: 'Signo de comparación' }).getByRole('radio')).toHaveCount(3);
+      await expect(page.getByRole('heading', { name: /^\d+ \? \d+$/ })).toBeVisible();
+      await expect(page.getByRole('group', { name: /^\d+ \? \d+$/ }).getByRole('button')).toHaveText(['>', '<', '=']);
     } else if (name === 'Polifemo') {
       await expect(page.getByRole('list', { name: 'Ovejas de Polifemo' })).toBeVisible();
       await expect(page.getByRole('group', { name: '¿Cuántas ovejas tiene Polifemo?' }).getByRole('button')).toHaveCount(3);
@@ -80,8 +79,13 @@ test.describe('mobile touch controls', () => {
     await page.getByRole('link', { name: 'Minotauro' }).tap();
     await page.getByText('Difícil', { exact: true }).tap();
     await expect(page.getByRole('radio', { name: 'Difícil' })).toBeChecked();
-    await page.getByRole('group', { name: 'Signo de comparación' }).getByText('<', { exact: true }).tap();
-    await expect(page.getByRole('radio', { name: 'Menor que' })).toBeChecked();
+    const signs = page.getByRole('group', { name: /^\d+ \? \d+$/ });
+    const sign = signs.getByRole('button', { name: 'Menor que' });
+    expect((await sign.boundingBox()).height).toBeGreaterThanOrEqual(48);
+    await sign.tap();
+    await expect(sign).toBeDisabled();
+    await page.getByRole('button', { name: 'Siguiente' }).tap();
+    await expect(sign).toBeEnabled();
     const exercise = await page.locator('.exercise').boundingBox();
     const character = await page.locator('.character').boundingBox();
     expect(character.y).toBeGreaterThan(exercise.y);
