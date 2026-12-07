@@ -6,10 +6,22 @@ import { countingExercise } from './polifemo-view.js';
 
 const backLink = '<a class="back control" href="#/">Volver al menú</a>';
 
+const scenery = {
+  polifemo: 'polifemo-cueva',
+  medusa: 'medusa-templo',
+  minotauro: 'minotauro-laberinto',
+};
+
+function artworkUrl(name) {
+  return `${import.meta.env.BASE_URL}assets/${name}.png`;
+}
+
 export function menuView() {
   const cards = challenges.map(({ id, name }) => `
     <a class="card ${id}" href="#/${id}">
-      <span class="placeholder card-art" aria-hidden="true"></span>
+      <span class="card-art">
+        <img src="${artworkUrl(id)}" alt="">
+      </span>
       <span>${name}</span>
     </a>`).join('');
 
@@ -80,8 +92,11 @@ export function challengeView({ id, name, title }) {
       <div class="challenge-board">
         <div class="exercise">${exercises[id]}</div>
         <div class="character">
-          <div class="placeholder portrait" role="img" aria-label="Espacio para la imagen de ${name}"></div>
-          <p>${name}</p>
+          <div class="scene">
+            <img class="scene-background" src="${artworkUrl(scenery[id])}" alt="">
+            <img class="scene-sprite" src="${artworkUrl(id)}" alt="${name}">
+          </div>
+          <p aria-hidden="true">${name}</p>
         </div>
       </div>
       ${backLink}

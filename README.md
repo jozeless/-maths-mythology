@@ -8,7 +8,7 @@ Aplicación educativa en español con tres desafíos matemáticos. Se ejecuta en
 | Medusa | Sumas y restas. Resuelve operaciones con las serpientes de Medusa y elige una de tres respuestas. |
 | Minotauro | Mayor, menor o igual. Compara dos números y selecciona >, < o =. |
 
-Cada desafío tiene tres niveles seleccionables y un enlace de regreso al menú. En escritorio, el ejercicio ocupa 3/8 del tablero y el espacio del personaje 5/8. En pantallas estrechas los paneles se apilan. El espacio del personaje está reservado para su futura ilustración.
+Cada desafío tiene tres niveles seleccionables y un enlace de regreso al menú. En escritorio, el ejercicio ocupa 3/8 del tablero y el espacio del personaje 5/8. En pantallas estrechas los paneles se apilan. El panel del personaje muestra una escena estática con el personaje superpuesto.
 
 ## Desarrollo
 
@@ -54,3 +54,18 @@ Medusa alterna sumas y restas. Fácil usa operandos de una cifra, Medio de dos y
 Minotauro compara dos números de una, dos o tres cifras según el nivel. Cada bloque de tres preguntas incluye los casos mayor, menor e igual en orden aleatorio.
 
 Los canjes se incorporarán en próximos PR.
+
+## Arte de V2
+
+Los PNG originales se conservan en `public/assets/`. Cada escenario se carga como una capa independiente y el personaje RGBA se coloca encima sin recortarlo. Las tarjetas del menú reutilizan los personajes sobre fondos de sus paletas regionales.
+
+| Archivo | Dimensiones | Uso |
+| --- | --- | --- |
+| `polifemo-cueva.png` | 1200 × 1200 | Escenario de Polifemo |
+| `polifemo.png` | 1200 × 1200 | Personaje transparente |
+| `medusa-templo.png` | 1254 × 1254 | Escenario de Medusa |
+| `medusa.png` | 1200 × 1200 | Personaje transparente |
+| `minotauro-laberinto.png` | 1200 × 1200 | Escenario del Minotauro |
+| `minotauro.png` | 1254 × 1254 | Personaje transparente |
+
+El archivo entregado como `minitauro-laberinto.png` se guarda como `minotauro-laberinto.png`. Su contenido se conserva byte por byte.

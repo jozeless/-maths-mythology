@@ -12,7 +12,7 @@ test('opens each challenge from the menu and displays its content', async ({ pag
   ]) {
     await page.getByRole('link', { name }).click();
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
-    await expect(page.getByRole('img', { name: `Espacio para la imagen de ${name}` })).toBeVisible();
+    await expect(page.getByRole('img', { name, exact: true })).toBeVisible();
 
     const difficulty = page.getByRole('group', { name: 'Dificultad' });
     await expect(difficulty.getByRole('radio')).toHaveCount(3);
