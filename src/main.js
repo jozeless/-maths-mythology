@@ -1,20 +1,58 @@
 import './style.css';
+import { challenges, difficulties } from './data.js';
+import { createGame, WIN_TARGET } from './game.js';
 import { resolveRoute } from './router.js';
 import { challengeView, medalsView, menuView } from './views.js';
 
 const app = document.querySelector('#app');
+
+function showProgress(progress) {
+  const status = app.querySelector('[data-progress]');
+  if (!status || !progress) return;
+
+  const { correct, won, character, difficulty } = progress;
+  const count = `Aciertos: ${correct}/${WIN_TARGET}`;
+  if (won) {
+    const { medal, symbol } = challenges.find(({ id }) => id === character);
+    const { metal } = difficulties.find(({ id }) => id === difficulty);
+    status.textContent = `${count}. ¡Victoria! ${symbol} ${medal} · ${metal}`;
+  } else {
+    status.textContent = count;
+  }
+
+  status.classList.toggle('victory', won);
+  app.querySelector('[data-new-game]').hidden = !won;
+}
+
+export const game = createGame({ onProgress: showProgress });
 
 function render({ moveFocus = false } = {}) {
   const route = resolveRoute(window.location.hash);
 
   if (route.page === 'challenge') {
     app.innerHTML = challengeView(route.challenge);
+    game.startGame(route.challenge.id, app.querySelector('[name="difficulty"]:checked').value);
   } else {
-    app.innerHTML = route.page === 'medals' ? medalsView() : menuView();
+    game.endGame();
+    app.innerHTML = route.page === 'medals' ? medalsView(game.getInventory().earned) : menuView();
   }
 
   if (moveFocus) app.querySelector('h1').focus();
 }
+
+app.addEventListener('change', ({ target }) => {
+  if (target.name === 'difficulty') {
+    game.startGame(game.getProgress().character, target.value);
+  }
+});
+
+app.addEventListener('click', ({ target }) => {
+  if (target.matches('[data-new-game]')) {
+    const { character, difficulty } = game.getProgress();
+    game.startGame(character, difficulty);
+    app.querySelector('[data-progress]').focus();
+  }
+});
 
 window.addEventListener('hashchange', () => render({ moveFocus: true }));
 render();
