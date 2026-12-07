@@ -1,5 +1,8 @@
-export function createRouter(render) {
-  const update = () => render(window.location.hash);
-  window.addEventListener('hashchange', update);
-  return { start: update, go(path) { const next = `#/${path}`; if (window.location.hash === next) update(); else window.location.hash = next; } };
+import { challenges } from './data.js';
+
+export function resolveRoute(hash) {
+  if (hash === '#/medallas') return { page: 'medals' };
+
+  const challenge = challenges.find(({ id }) => hash === `#/${id}`);
+  return challenge ? { page: 'challenge', challenge } : { page: 'menu' };
 }
