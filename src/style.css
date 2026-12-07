@@ -187,8 +187,7 @@ a { color: inherit; text-decoration: none; }
 .portrait { width: min(100%, 22rem, 46vh); }
 
 .exercise-slot,
-.number-slot,
-.answer-slots span {
+.number-slot {
   display: grid;
   place-items: center;
   min-height: 3rem;
@@ -198,12 +197,6 @@ a { color: inherit; text-decoration: none; }
   font-size: 1.5rem;
 }
 
-
-.answer-slots {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-}
 
 .comparison {
   display: grid;
@@ -329,21 +322,21 @@ a { color: inherit; text-decoration: none; }
 
 .sheep-group { background: var(--shade); color: #fff3da; }
 
-.count-prompt {
+.question-prompt {
   margin: 0;
   color: #fff3da;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   line-height: 1.25;
 }
 
-.count-options {
+.question-options {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.4rem;
 }
 
-.count-options .control,
-.count-next {
+.question-options .control,
+.question-next {
   min-height: 48px;
   padding-inline: 0.25rem;
   font-family: inherit;
@@ -351,20 +344,25 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
 }
 
-.count-options .control:disabled {
+.question-options .control:disabled {
   background: var(--panel);
   cursor: default;
   opacity: 0.72;
 }
 
-.count-feedback { margin: 0; }
-.count-feedback:empty { position: absolute; }
+.question-feedback { margin: 0; }
+.question-feedback:empty { position: absolute; }
 
-.count-next {
+.question-next {
   background: var(--gold);
   color: var(--ink);
   text-transform: uppercase;
 }
 
-.count-next:hover { background: #ffe2a8; }
-.count-next[hidden] { display: none; }
+.question-next:hover { background: #ffe2a8; }
+.question-next[hidden] { display: none; }
+
+.medusa-operation {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

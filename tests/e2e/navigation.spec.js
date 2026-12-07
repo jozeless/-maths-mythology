@@ -7,7 +7,7 @@ test('opens each challenge from the menu and displays its content', async ({ pag
 
   for (const [name, title, slot] of [
     ['Polifemo', 'Aprender los números', null],
-    ['Medusa', 'Sumas y restas', 'Espacio para el enunciado matemático'],
+    ['Medusa', 'Sumas y restas', null],
     ['Minotauro', 'Mayor, menor o igual', 'Espacio para el primer número'],
   ]) {
     await page.getByRole('link', { name }).click();
@@ -28,8 +28,8 @@ test('opens each challenge from the menu and displays its content', async ({ pag
       await expect(page.getByRole('list', { name: 'Ovejas de Polifemo' })).toBeVisible();
       await expect(page.getByRole('group', { name: '¿Cuántas ovejas tiene Polifemo?' }).getByRole('button')).toHaveCount(3);
     } else {
-      const answers = page.getByRole('group', { name: 'Espacio para tres respuestas' });
-      await expect(answers.locator('span')).toHaveCount(3);
+      await expect(page.getByRole('heading', { name: /^Medusa tiene/ })).toBeVisible();
+      await expect(page.getByRole('group', { name: /^Medusa tiene/ }).getByRole('button')).toHaveCount(3);
     }
 
     await page.getByRole('link', { name: 'Volver al menú' }).click();

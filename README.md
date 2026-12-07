@@ -5,7 +5,7 @@ Aplicación educativa en español con tres desafíos matemáticos. Se ejecuta en
 | Desafío | Contenido |
 | --- | --- |
 | Polifemo | Aprender los números. Cuenta ovejas individuales, decenas o centenas y elige una de tres respuestas. |
-| Medusa | Sumas y restas. Espacios para un enunciado matemático y tres respuestas. |
+| Medusa | Sumas y restas. Resuelve operaciones con las serpientes de Medusa y elige una de tres respuestas. |
 | Minotauro | Mayor, menor o igual. Dos casillas para números y un selector de signo. |
 
 Cada desafío tiene tres niveles seleccionables y un enlace de regreso al menú. En escritorio, el ejercicio ocupa 3/8 del tablero y el espacio del personaje 5/8. En pantallas estrechas los paneles se apilan. Los espacios reservados preparan la interfaz para incorporar ilustraciones, ejercicios y corrección en próximos PR.
@@ -49,4 +49,6 @@ Para conectar un ejercicio, usa la instancia `game` de `src/main.js` o inyecta u
 
 En Polifemo, Fácil muestra de 1 a 10 ovejas individuales, Medio muestra grupos de 10 y Difícil muestra grupos de 100. Tras responder, **Siguiente** permite avanzar cuando el jugador esté listo. Al ganar, **Nueva partida** vuelve a empezar en el nivel seleccionado.
 
-Los ejercicios de Medusa y Minotauro y los canjes se incorporarán en próximos PR.
+Medusa alterna sumas y restas. Fácil usa operandos de una cifra, Medio de dos y Difícil de tres. Las restas pueden dar cero.
+
+Los ejercicios de Minotauro y los canjes se incorporarán en próximos PR.
