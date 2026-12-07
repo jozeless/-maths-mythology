@@ -15,7 +15,7 @@ test('resolves each challenge by its public route', () => {
   }
 });
 
-test('resolves the empty medals page', () => {
+test('resolves the medals page', () => {
   deepEqual(resolveRoute('#/medallas'), { page: 'medals' });
 });
 

@@ -8,7 +8,7 @@ Aplicación educativa en español con tres desafíos matemáticos. Se ejecuta en
 | Medusa | Sumas y restas. Espacios para un enunciado matemático y tres respuestas. |
 | Minotauro | Mayor, menor o igual. Dos casillas para números y un selector de signo. |
 
-Cada desafío tiene tres niveles seleccionables y un enlace de regreso al menú. En escritorio, el ejercicio ocupa 3/8 del tablero y el espacio del personaje 5/8. En pantallas estrechas los paneles se apilan. Los espacios reservados preparan la interfaz para incorporar ilustraciones, ejercicios, corrección y medallas en próximos PR. **Mis medallas** abre una pantalla vacía.
+Cada desafío tiene tres niveles seleccionables y un enlace de regreso al menú. En escritorio, el ejercicio ocupa 3/8 del tablero y el espacio del personaje 5/8. En pantallas estrechas los paneles se apilan. Los espacios reservados preparan la interfaz para incorporar ilustraciones, ejercicios y corrección en próximos PR.
 
 ## Desarrollo
 
@@ -35,3 +35,16 @@ Con Chromium instalado en el sistema, puedes usar `PLAYWRIGHT_CHROMIUM_EXECUTABL
 El workflow `.github/workflows/deploy.yml` instala las dependencias, ejecuta las pruebas unitarias, compila y publica `dist/` desde `main`. En el repositorio de GitHub, selecciona **Settings → Pages → Build and deployment → Source → GitHub Actions** para habilitarlo.
 
 Vite utiliza rutas relativas y la navegación usa el fragmento de la URL. Se pueden abrir o recargar las pantallas desde el subdirectorio de GitHub Pages sin configurar reescrituras en el servidor.
+
+## Progreso y medallas
+
+Al abrir un desafío se inicia una partida en Fácil. Cambiar de nivel o pulsar **Nueva partida** después de una victoria reinicia el contador. Cinco aciertos en la misma partida otorgan una medalla acumulable. Los errores conservan el progreso. **Mis medallas** muestra los totales históricos y el desglose por personaje.
+
+Para conectar un ejercicio, usa la instancia `game` de `src/main.js` o inyecta una instancia creada con `createGame()` en `src/game.js`:
+
+- `startGame(character, difficulty)` inicia una partida con el identificador de personaje y el nivel `facil`, `medio` o `dificil`.
+- `getProgress()` devuelve la partida activa, con `gameId`, `correct` y `won`, o `null`.
+- `recordAnswer({ gameId, questionId, correct })` recibe el ID de la partida en la que se presentó la pregunta, un ID de pregunta único dentro de esa partida y un resultado booleano. Conserva ambos identificadores al evaluar la respuesta. Los reenvíos y las respuestas de partidas anteriores se descartan.
+- `getInventory()` devuelve copias de los conteos `earned` (histórico) y `balance` (saldo disponible). Ambos se guardan bajo `maths-mythology.v2.medals`. Si el almacenamiento está bloqueado, los conteos quedan en memoria durante la sesión.
+
+Los ejercicios de cálculo y los canjes se incorporarán en próximos PR.

@@ -253,3 +253,54 @@ a { color: inherit; text-decoration: none; }
 
   .difficulty .control { padding-inline: 0.65rem; }
 }
+
+.game-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.game-progress p {
+  margin: 0;
+  font-weight: 750;
+}
+
+.game-progress .victory {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.45rem;
+  color: var(--gold);
+}
+
+.game-progress button { cursor: pointer; font-family: inherit; }
+.game-progress button[hidden] { display: none; }
+
+.medal-table {
+  width: min(100%, 38rem);
+  border: 1px solid var(--gold);
+  border-spacing: 0;
+  border-radius: 0.75rem;
+  background: var(--panel);
+  font-variant-numeric: tabular-nums;
+}
+
+.medal-table th,
+.medal-table td { padding: clamp(0.35rem, 2vw, 1rem); }
+
+.medal-table tr > :first-child { text-align: start; }
+
+.medal-table tbody > tr > *,
+.medal-table tfoot > tr > * { border-block-start: 1px solid #fff3da38; }
+
+.medal-table small {
+  display: block;
+  color: #e0d1b4;
+  font-weight: 400;
+}
+
+.medal-symbol { margin-inline-end: 0.2em; }
+.metal-facil { color: #eab48d; }
+.metal-medio { color: #d3dded; }
+.metal-dificil,
+.medal-table tfoot { color: var(--gold); }
