@@ -1,18 +1,18 @@
 import { expect, test } from '@playwright/test';
 
-test('opens each challenge from the menu and displays its placeholders', async ({ page }) => {
+test('opens each challenge from the menu and displays its content', async ({ page }) => {
   await page.goto('/');
   const menuHeading = page.getByRole('heading', { name: 'Maths Mythology' });
   await expect(menuHeading).toBeVisible();
 
   for (const [name, title, slot] of [
-    ['Polifemo', 'Aprender los números', 'Espacio para ovejas'],
+    ['Polifemo', 'Aprender los números', null],
     ['Medusa', 'Sumas y restas', 'Espacio para el enunciado matemático'],
     ['Minotauro', 'Mayor, menor o igual', 'Espacio para el primer número'],
   ]) {
     await page.getByRole('link', { name }).click();
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
-    await expect(page.getByRole('img', { name: slot })).toBeVisible();
+    if (slot) await expect(page.getByRole('img', { name: slot })).toBeVisible();
     await expect(page.getByRole('img', { name: `Espacio para la imagen de ${name}` })).toBeVisible();
 
     const difficulty = page.getByRole('group', { name: 'Dificultad' });
@@ -24,6 +24,9 @@ test('opens each challenge from the menu and displays its placeholders', async (
     if (name === 'Minotauro') {
       await expect(page.getByRole('img', { name: 'Espacio para el segundo número' })).toBeVisible();
       await expect(page.getByRole('group', { name: 'Signo de comparación' }).getByRole('radio')).toHaveCount(3);
+    } else if (name === 'Polifemo') {
+      await expect(page.getByRole('list', { name: 'Ovejas de Polifemo' })).toBeVisible();
+      await expect(page.getByRole('group', { name: '¿Cuántas ovejas tiene Polifemo?' }).getByRole('button')).toHaveCount(3);
     } else {
       const answers = page.getByRole('group', { name: 'Espacio para tres respuestas' });
       await expect(answers.locator('span')).toHaveCount(3);
@@ -63,7 +66,7 @@ test('supports keyboard navigation and maintains the desktop panel ratio', async
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('radio', { name: 'Medio' })).toBeChecked();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Volver al menú' })).toBeFocused();
+  await expect(page.getByRole('group', { name: '¿Cuántas ovejas tiene Polifemo?' }).getByRole('button').first()).toBeFocused();
   const exercise = await page.locator('.exercise').boundingBox();
   const character = await page.locator('.character').boundingBox();
   expect(exercise.width / (exercise.width + character.width)).toBeCloseTo(3 / 8, 2);

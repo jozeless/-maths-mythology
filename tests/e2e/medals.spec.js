@@ -28,7 +28,7 @@ test('displays zero counts when starting fresh and fits the inventory on mobile'
 
 test('updates progress, displays victory and retains the medal totals after reload', async ({ page }) => {
   await page.goto('/#/polifemo');
-  const progress = page.getByRole('status');
+  const progress = page.locator('[data-progress]');
   await expect(progress).toHaveText('Aciertos: 0/5');
   await expect(page.getByRole('button', { name: 'Nueva partida' })).toBeHidden();
   await recordCorrectAnswers(page, 4);

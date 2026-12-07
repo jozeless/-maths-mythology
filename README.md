@@ -2,9 +2,9 @@
 
 Aplicación educativa en español con tres desafíos matemáticos. Se ejecuta en el navegador con HTML, CSS, JavaScript y Vite.
 
-| Desafío | Contenido provisional |
+| Desafío | Contenido |
 | --- | --- |
-| Polifemo | Aprender los números. Espacios para ovejas, una pregunta y tres respuestas. |
+| Polifemo | Aprender los números. Cuenta ovejas individuales, decenas o centenas y elige una de tres respuestas. |
 | Medusa | Sumas y restas. Espacios para un enunciado matemático y tres respuestas. |
 | Minotauro | Mayor, menor o igual. Dos casillas para números y un selector de signo. |
 
@@ -47,4 +47,6 @@ Para conectar un ejercicio, usa la instancia `game` de `src/main.js` o inyecta u
 - `recordAnswer({ gameId, questionId, correct })` recibe el ID de la partida en la que se presentó la pregunta, un ID de pregunta único dentro de esa partida y un resultado booleano. Conserva ambos identificadores al evaluar la respuesta. Los reenvíos y las respuestas de partidas anteriores se descartan.
 - `getInventory()` devuelve copias de los conteos `earned` (histórico) y `balance` (saldo disponible). Ambos se guardan bajo `maths-mythology.v2.medals`. Si el almacenamiento está bloqueado, los conteos quedan en memoria durante la sesión.
 
-Los ejercicios de cálculo y los canjes se incorporarán en próximos PR.
+En Polifemo, Fácil muestra de 1 a 10 ovejas individuales, Medio muestra grupos de 10 y Difícil muestra grupos de 100. Tras responder, **Siguiente** permite avanzar cuando el jugador esté listo. Al ganar, **Nueva partida** vuelve a empezar en el nivel seleccionado.
+
+Los ejercicios de Medusa y Minotauro y los canjes se incorporarán en próximos PR.

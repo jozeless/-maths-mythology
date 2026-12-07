@@ -1,5 +1,6 @@
 import { challenges, difficulties } from './data.js';
 import { medalTotals } from './medals.js';
+import { countingExercise } from './polifemo-view.js';
 
 const backLink = '<a class="back control" href="#/">Volver al menú</a>';
 
@@ -60,10 +61,7 @@ const answerSlots = `
   </div>`;
 
 const exercises = {
-  polifemo: `
-    <div class="exercise-slot sheep-slot" role="img" aria-label="Espacio para ovejas"></div>
-    <div class="exercise-slot" role="img" aria-label="Espacio para la pregunta">?</div>
-    ${answerSlots}`,
+  polifemo: countingExercise,
   medusa: `
     <div class="exercise-slot" role="img" aria-label="Espacio para el enunciado matemático">?</div>
     ${answerSlots}`,

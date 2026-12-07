@@ -1,6 +1,7 @@
 import './style.css';
 import { challenges, difficulties } from './data.js';
 import { createGame, WIN_TARGET } from './game.js';
+import { mountCountingExercise } from './polifemo.js';
 import { resolveRoute } from './router.js';
 import { challengeView, medalsView, menuView } from './views.js';
 
@@ -26,12 +27,19 @@ function showProgress(progress) {
 
 export const game = createGame({ onProgress: showProgress });
 
+function startChallenge(character, difficulty) {
+  const progress = game.startGame(character, difficulty);
+  if (character === 'polifemo') {
+    mountCountingExercise(app.querySelector('.exercise'), game, progress);
+  }
+}
+
 function render({ moveFocus = false } = {}) {
   const route = resolveRoute(window.location.hash);
 
   if (route.page === 'challenge') {
     app.innerHTML = challengeView(route.challenge);
-    game.startGame(route.challenge.id, app.querySelector('[name="difficulty"]:checked').value);
+    startChallenge(route.challenge.id, app.querySelector('[name="difficulty"]:checked').value);
   } else {
     game.endGame();
     app.innerHTML = route.page === 'medals' ? medalsView(game.getInventory().earned) : menuView();
@@ -42,15 +50,15 @@ function render({ moveFocus = false } = {}) {
 
 app.addEventListener('change', ({ target }) => {
   if (target.name === 'difficulty') {
-    game.startGame(game.getProgress().character, target.value);
+    startChallenge(game.getProgress().character, target.value);
   }
 });
 
 app.addEventListener('click', ({ target }) => {
   if (target.matches('[data-new-game]')) {
     const { character, difficulty } = game.getProgress();
-    game.startGame(character, difficulty);
-    app.querySelector('[data-progress]').focus();
+    startChallenge(character, difficulty);
+    (app.querySelector('.count-prompt') ?? app.querySelector('[data-progress]')).focus();
   }
 });
 
